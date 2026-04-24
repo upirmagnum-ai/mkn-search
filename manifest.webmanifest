@@ -1,0 +1,27 @@
+{
+  "name": "MKN-10 Klinický vyhledávač",
+  "short_name": "MKN-10",
+  "description": "Chytrý vyhledávač MKN-10 diagnóz s AI sémantickým hledáním",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0d6e6e",
+  "background_color": "#f4efe6",
+  "orientation": "any",
+  "lang": "cs",
+  "categories": ["medical", "productivity", "reference"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230d6e6e'/%3E%3Cpath d='M60 96h72M96 60v72' stroke='%23f4efe6' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d6e6e'/%3E%3Cpath d='M160 256h192M256 160v192' stroke='%23f4efe6' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

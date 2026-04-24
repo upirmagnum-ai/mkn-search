@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1f23" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+<meta name="description" content="Moderní vyhledávač MKN-10 kódů diagnóz s AI sémantickým hledáním. Najděte kód podle popisu, příznaků nebo anamnézy v češtině. Zdarma, offline-ready, přes 14 000 kódů." />
+<meta name="keywords" content="MKN-10, ICD-10, diagnózy, kódy, vyhledávač, lékařství, ÚZIS" />
+<meta property="og:title" content="MKN-10 · Chytrý vyhledávač diagnóz" />
+<meta property="og:description" content="Najděte správný kód MKN-10 z diagnózy, příznaků nebo popisu v běžné češtině. AI rozumí kontextu." />
+<meta property="og:type" content="website" />
+<title>MKN-10 · Chytrý vyhledávač diagnóz</title>
+
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d6e6e'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23f4efe6' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d6e6e'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23f4efe6' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand" aria-label="MKN-10 vyhledávač" id="brandLink">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="1.5"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">MKN-10</span>
+        <span class="brand-sub">klinický vyhledávač</span>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="Hlavní navigace">
+      <button type="button" class="nav-icon-btn" id="browseBtn" aria-label="Procházet kapitoly" title="Kapitoly">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button type="button" class="nav-icon-btn" id="historyBtn" aria-label="Historie vyhledávání" title="Historie">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/></svg>
+        <span class="badge" id="historyBadge" hidden>0</span>
+      </button>
+      <button type="button" class="nav-icon-btn" id="favsBtn" aria-label="Oblíbené" title="Oblíbené">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 17.3-6.2 3.7 1.6-7.1L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.7 1.6 7.1z"/></svg>
+        <span class="badge" id="favsBadge" hidden>0</span>
+      </button>
+      <button type="button" class="nav-icon-btn" id="settingsBtn" aria-label="Nastavení" title="Nastavení">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Přepnout světlý/tmavý režim">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO / SEARCH ========== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <p class="kicker"><span class="kicker-dot"></span> <span id="dataStatus">Načítám databázi…</span></p>
+      <h1 class="hero-title">
+        Najděte <em>správný kód</em> diagnózy<br />
+        podle toho, co napíšete.
+      </h1>
+      <p class="hero-lead">
+        Zadejte kód, název diagnózy, příznak nebo popis pacienta běžnou řečí.
+        AI rozumí kontextu — najde kódy MKN-10, které přesně sedí.
+      </p>
+
+      <div class="search-card" role="search">
+        <div class="search-modes" role="tablist" aria-label="Režim vyhledávání">
+          <button type="button" class="mode-btn active" data-mode="smart" role="tab" aria-selected="true">
+            <span class="mode-ico">✦</span><span>Chytré hledání</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="fast" role="tab" aria-selected="false">
+            <span class="mode-ico">⚡</span><span>Rychlé hledání</span>
+          </button>
+        </div>
+
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="např. bolest na hrudi vyzařující do levé ruky…"
+            autocomplete="off" spellcheck="false" enterkeyhint="search" />
+          <button type="button" id="clearBtn" class="clear-btn" aria-label="Vymazat" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <button type="button" id="searchBtn" class="search-btn">
+            <span class="search-btn-text">Hledat</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="search-hint">
+          <span class="hint-mode hint-smart">
+            <strong>Chytré hledání</strong> · pište celé věty, symptomy, souvislosti. AI najde kódy podle kontextu.
+            <span class="ai-status" id="aiStatus">
+              <span class="ai-dot" id="aiDot"></span><span id="aiStatusText">AI nenakonfigurována</span>
+              <button type="button" class="ai-config-link" id="configAiBtn">nastavit</button>
+            </span>
+          </span>
+          <span class="hint-mode hint-fast" hidden>
+            <strong>Rychlé hledání</strong> · fulltext v kódech a názvech. Bez AI, okamžité, funguje offline.
+          </span>
+        </div>
+
+        <div class="suggestions">
+          <span class="sug-label">Zkuste:</span>
+          <button type="button" class="chip" data-example="infarkt myokardu přední stěny">infarkt přední stěny</button>
+          <button type="button" class="chip" data-example="vysoký krevní tlak bez orgánových komplikací">vysoký krevní tlak</button>
+          <button type="button" class="chip" data-example="diabetes 2. typu s neuropatií">diabetes s neuropatií</button>
+          <button type="button" class="chip" data-example="I21">I21</button>
+          <button type="button" class="chip" data-example="zlomenina kotníku">zlomenina kotníku</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-accent" aria-hidden="true"></div>
+</section>
+
+<!-- ========== CONTENT AREA ========== -->
+<section class="content-section">
+  <div class="wrap">
+
+    <!-- EMPTY -->
+    <div class="state state-empty" id="stateEmpty">
+      <div class="state-grid">
+        <article class="feature-card">
+          <div class="feature-ico">✦</div>
+          <h3>Sémantické hledání</h3>
+          <p>Popište příznaky nebo stav pacienta vlastními slovy. AI najde nejvhodnější kódy a zdůvodní výběr.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-ico">⚡</div>
+          <h3>Rychlost</h3>
+          <p>Fulltext nad <strong id="codeCountFeature">14 000+</strong> kódy. Výsledky v řádu milisekund, funguje i offline.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-ico">◐</div>
+          <h3>Kontext &amp; historie</h3>
+          <p>Hierarchický procházeč kapitol, oblíbené, historie vyhledávání. Vše v prohlížeči, nic na server.</p>
+        </article>
+      </div>
+
+      <div class="chapters">
+        <h2 class="section-title">Procházet po kapitolách</h2>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="state state-loading" id="stateLoading" hidden>
+      <div class="loading-card">
+        <div class="pulse-dot"></div>
+        <p class="loading-text" id="loadingText">AI analyzuje dotaz…</p>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="state state-results" id="stateResults" hidden>
+      <header class="results-header">
+        <div>
+          <h2 id="resultsTitle">Výsledky</h2>
+          <span class="results-meta" id="resultsMeta"></span>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn-ghost" id="exportResultsBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportovat
+          </button>
+        </div>
+      </header>
+      <div class="ai-reasoning" id="aiReasoning" hidden>
+        <div class="ai-reasoning-head">
+          <span class="ai-badge">✦ AI</span><span>Interpretace dotazu</span>
+        </div>
+        <p id="aiReasoningText"></p>
+      </div>
+      <ul class="results-list" id="resultsList"></ul>
+    </div>
+
+    <!-- NO RESULTS -->
+    <div class="state state-noresults" id="stateNoResults" hidden>
+      <div class="noresult-card">
+        <div class="noresult-ico">∅</div>
+        <h3>Nic jsme nenašli</h3>
+        <p>Zkuste jiná slova, kratší dotaz, nebo přepněte na druhý režim.</p>
+      </div>
+    </div>
+
+    <!-- ERROR -->
+    <div class="state state-error" id="stateError" hidden>
+      <div class="noresult-card error">
+        <div class="noresult-ico">!</div>
+        <h3 id="errorTitle">Něco se pokazilo</h3>
+        <p id="errorText"></p>
+        <button type="button" class="btn-ghost" id="errorRetryBtn" style="margin-top:1rem">Zkusit znovu</button>
+      </div>
+    </div>
+
+    <!-- BROWSE (chapter drilldown) -->
+    <div class="state state-browse" id="stateBrowse" hidden>
+      <header class="browse-header">
+        <button type="button" class="btn-back" id="browseBack" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Zpět
+        </button>
+        <nav class="breadcrumb" id="browseBreadcrumb" aria-label="Breadcrumb"></nav>
+      </header>
+      <div id="browseContent"></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="state state-history" id="stateHistory" hidden>
+      <header class="results-header">
+        <div>
+          <h2>Historie vyhledávání</h2>
+          <span class="results-meta" id="historyMeta"></span>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn-ghost btn-danger" id="clearHistoryBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+            Vymazat vše
+          </button>
+        </div>
+      </header>
+      <ul class="history-list" id="historyList"></ul>
+    </div>
+
+    <!-- FAVORITES -->
+    <div class="state state-favs" id="stateFavs" hidden>
+      <header class="results-header">
+        <div>
+          <h2>Oblíbené kódy</h2>
+          <span class="results-meta" id="favsMeta"></span>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn-ghost" id="exportFavsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Exportovat
+          </button>
+        </div>
+      </header>
+      <ul class="results-list" id="favsList"></ul>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p>Postaveno nad oficiálními daty <a href="https://mkn10.uzis.cz/" target="_blank" rel="noopener">ÚZIS ČR</a>, licence CC BY 4.0.</p>
+      <p class="footer-disclaimer">Aplikace je pomocný nástroj. Vždy ověřte kód proti oficiálnímu zdroji před použitím v dokumentaci.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#" id="aboutLink">O projektu</a>
+      <span>·</span>
+      <a href="https://mkn10.uzis.cz/" target="_blank" rel="noopener">Oficiální ÚZIS</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== DETAIL MODAL ========== -->
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button type="button" class="modal-close" data-close aria-label="Zavřít">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ========== SETTINGS MODAL ========== -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button type="button" class="modal-close" data-close aria-label="Zavřít">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-body">
+      <h3 id="settingsTitle" class="modal-title-plain">Nastavení AI vyhledávání</h3>
+
+      <div class="settings-section">
+        <h4>Anthropic API klíč</h4>
+        <p class="settings-help">
+          Pro Chytré hledání potřebujete vlastní API klíč od Anthropic. Je uložen pouze lokálně ve vašem prohlížeči, nikam se neodesílá.
+        </p>
+        <label class="settings-input-wrap">
+          <input type="password" id="apiKeyInput" class="settings-input" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="input-toggle" id="apiKeyToggle" aria-label="Zobrazit/skrýt klíč">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </label>
+        <p class="settings-tip">
+          🎁 <strong>Jak získat klíč zdarma:</strong><br>
+          1. Zaregistrujte se na <a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a><br>
+          2. Anthropic vám dá <strong>$5 kreditu zdarma</strong> (cca 100 000 dotazů s Haiku)<br>
+          3. V sekci <em>API Keys</em> vytvořte nový klíč a vložte ho sem
+        </p>
+      </div>
+
+      <div class="settings-section">
+        <h4>Model</h4>
+        <div class="settings-radio">
+          <label class="radio-opt">
+            <input type="radio" name="model" value="claude-haiku-4-5-20251001" checked />
+            <span class="radio-label">
+              <strong>Claude Haiku 4.5</strong>
+              <span>Rychlé a levné · ~$1 / mil. tokenů · doporučeno</span>
+            </span>
+          </label>
+          <label class="radio-opt">
+            <input type="radio" name="model" value="claude-sonnet-4-5" />
+            <span class="radio-label">
+              <strong>Claude Sonnet 4.5</strong>
+              <span>Přesnější, pomalejší · ~$3 / mil. tokenů</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button type="button" class="btn-primary" id="saveSettingsBtn">Uložit</button>
+        <button type="button" class="btn-ghost" id="testApiBtn">Otestovat spojení</button>
+        <button type="button" class="btn-ghost btn-danger" id="clearKeyBtn">Odstranit klíč</button>
+      </div>
+      <p class="settings-status" id="settingsStatus" hidden></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ABOUT MODAL ========== -->
+<div class="modal" id="aboutModal" role="dialog" aria-modal="true" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button type="button" class="modal-close" data-close aria-label="Zavřít">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-body">
+      <h3 class="modal-title-plain">O projektu</h3>
+      <p>MKN-10 vyhledávač je nezávislý open-source nástroj pro rychlé dohledání kódů Mezinárodní klasifikace nemocí.</p>
+      <div class="settings-section">
+        <h4>Zdroj dat</h4>
+        <p class="settings-help">Oficiální číselník MKN-10-CZ publikovaný Ústavem zdravotnických informací a statistiky ČR (ÚZIS), licence CC BY 4.0. Verze z 1. 1. 2025.</p>
+      </div>
+      <div class="settings-section">
+        <h4>Soukromí</h4>
+        <p class="settings-help">Žádná data se neukládají na server. Historie, oblíbené i API klíč jsou uloženy pouze ve vašem prohlížeči (localStorage). Při Chytrém hledání se dotaz odesílá z vašeho prohlížeče přímo Anthropic API s vaším vlastním klíčem.</p>
+      </div>
+      <div class="settings-section">
+        <h4>Disclaimer</h4>
+        <p class="settings-help">Tento nástroj je pomocný. AI výstupy mohou být nepřesné. Vždy ověřte kód proti oficiálnímu zdroji <a href="https://mkn10.uzis.cz/" target="_blank" rel="noopener">mkn10.uzis.cz</a> před použitím v klinické dokumentaci.</p>
+      </div>
+      <div class="settings-section">
+        <h4>Citace</h4>
+        <p class="settings-help" style="font-size:.82rem">Zvolský M., Medková L., Daňková Š., Jochcová M., Vičar M., Komenda M., Dušek L. Číselník MKN-10-CZ (česká verze 10. revize Mezinárodní klasifikace nemocí). Národní zdravotnický informační portál, 2025.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TOAST ========== -->
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
